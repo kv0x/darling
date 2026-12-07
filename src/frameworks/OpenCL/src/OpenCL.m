@@ -19,6 +19,7 @@
 
 #include <OpenCL/OpenCL.h>
 #include <stdarg.h>
+#include <stddef.h> /* NULL */
 
 // The core cl* entry points live in OpenCLHost.c and reach the host's ICD
 // loader. These symbols are Apple additions, or block-kernel helpers layered
