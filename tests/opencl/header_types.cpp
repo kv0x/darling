@@ -1,7 +1,8 @@
 // Compile-time check that the SDK exposes documented OpenCL 1.2 signatures,
 // not the old void *(void) placeholder declarations.
 
-#include <OpenCL/OpenCL.h>
+#include <OpenCL/cl.h>
+#include <OpenCL/cl_gl.h>
 
 #include <type_traits>
 

@@ -7,7 +7,8 @@
   installed OpenCL ICD.
 */
 
-#include <OpenCL/OpenCL.h>
+#include <OpenCL/cl.h>
+#include <OpenCL/cl_gl.h>
 #include <elfcalls.h>
 
 struct elf_calls *_elfcalls;
