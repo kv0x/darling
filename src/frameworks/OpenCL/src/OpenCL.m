@@ -17,7 +17,7 @@
   along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <OpenCL/OpenCL.h>
+#include <OpenCL/cl.h>
 #include <stdarg.h>
 #include <stddef.h> /* NULL */
 
