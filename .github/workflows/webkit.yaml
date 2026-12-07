@@ -74,13 +74,6 @@ jobs:
         GIT_LFS_SKIP_SMUDGE: 1
       run: git submodule update --init --recursive --depth 1 --jobs 8
 
-    - name: Patch WebKit QuartzCore SPI
-      run: |
-        f=src/external/WebKit/Source/WebCore/PAL/pal/spi/cocoa/QuartzCoreSPI.h
-        sed -i 's/@property BOOL allowsGroupBlending;/@property (readonly) BOOL allowsGroupBlending;/' "$f"
-        sed -i 's/@property BOOL needsLayoutOnGeometryChange;/@property (readonly) BOOL needsLayoutOnGeometryChange;/' "$f"
-        grep -n 'allowsGroupBlending\|needsLayoutOnGeometryChange' "$f"
-
     - name: Identify LFS-backed submodule revisions
       id: lfs
       run: |
