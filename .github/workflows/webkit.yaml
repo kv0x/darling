@@ -74,6 +74,13 @@ jobs:
         GIT_LFS_SKIP_SMUDGE: 1
       run: git submodule update --init --recursive --depth 1 --jobs 8
 
+    - name: Remove duplicate CALayer SPI properties
+      run: |
+        f=src/external/WebKit/Source/WebCore/PAL/pal/spi/cocoa/QuartzCoreSPI.h
+        sed -i '/@property BOOL allowsGroupBlending;/d' "$f"
+        sed -i '/@property BOOL needsLayoutOnGeometryChange;/d' "$f"
+        grep -n 'allowsGroupBlending\|needsLayoutOnGeometryChange' "$f" || true
+
     - name: Identify LFS-backed submodule revisions
       id: lfs
       run: |
